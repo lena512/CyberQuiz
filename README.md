@@ -37,7 +37,7 @@ Linux / macOS:
 
 ```bash
 mkdir -p CyberQuiz && cd CyberQuiz
-curl -fL -o docker-compose.yml https://raw.githubusercontent.com/lena512/CyberQuiz/lab7/docker-compose.yml
+curl -fL -o docker-compose.yml https://raw.githubusercontent.com/lena512/CyberQuiz/8fdfad59d521ee499024dc69b5023cca27d88a2f/docker-compose.yml
 docker compose pull
 docker compose up -d
 ```
@@ -47,7 +47,7 @@ Windows PowerShell:
 ```powershell
 New-Item -ItemType Directory -Force CyberQuiz
 Set-Location CyberQuiz
-Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/lena512/CyberQuiz/lab7/docker-compose.yml -OutFile docker-compose.yml
+Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/lena512/CyberQuiz/8fdfad59d521ee499024dc69b5023cca27d88a2f/docker-compose.yml -OutFile docker-compose.yml
 docker compose pull
 docker compose up -d
 ```
