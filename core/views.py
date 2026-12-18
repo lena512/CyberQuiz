@@ -4,11 +4,31 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .data import (
     COURSE,
     COURSE_TOPICS,
+    FINANCIAL_COURSE,
+    FINANCIAL_COURSE_TOPICS,
+    FINANCIAL_QUESTIONS,
     QUESTIONS,
     calculate_result,
     get_public_questions,
 )
 from .models import Event, TestResult, UserAnswer
+
+COURSES = {
+    TestResult.CourseCode.FOUNDATIONS: {
+        "course": COURSE,
+        "topics": COURSE_TOPICS,
+        "questions": QUESTIONS,
+        "course_url": "course",
+        "test_url": "test",
+    },
+    TestResult.CourseCode.FINANCIAL: {
+        "course": FINANCIAL_COURSE,
+        "topics": FINANCIAL_COURSE_TOPICS,
+        "questions": FINANCIAL_QUESTIONS,
+        "course_url": "finance_course",
+        "test_url": "finance_test",
+    },
+}
 
 
 def index(request):
@@ -16,27 +36,41 @@ def index(request):
     return render(
         request,
         "core/index.html",
-        {"course": COURSE}
+        {
+            "course": COURSE,
+            "financial_course": FINANCIAL_COURSE,
+        }
     )
 
 
-def course(request):
+def course(request, course_code=TestResult.CourseCode.FOUNDATIONS):
     """Страница с теоретическими материалами курса."""
+    course_data = COURSES[course_code]
     context = {
-        "course": COURSE,
-        "topics": COURSE_TOPICS,
+        "course": course_data["course"],
+        "topics": course_data["topics"],
+        "question_count": len(course_data["questions"]),
+        "course_url": course_data["course_url"],
+        "test_url": course_data["test_url"],
     }
 
     return render(request, "core/course.html", context)
 
 
-def test_view(request):
+def test_view(request, course_code=TestResult.CourseCode.FOUNDATIONS):
     """Страница тестирования и сохранение попытки в базе данных."""
+    course_data = COURSES[course_code]
+    questions = course_data["questions"]
+    course = course_data["course"]
+    passing_score = (len(questions) * 3 + 4) // 5
 
     if request.method == "GET":
         context = {
-            "course": COURSE,
-            "questions": get_public_questions(),
+            "course": course,
+            "questions": get_public_questions(questions),
+            "course_url": course_data["course_url"],
+            "question_count": len(questions),
+            "passing_score": passing_score,
         }
 
         return render(request, "core/test.html", context)
@@ -59,7 +93,7 @@ def test_view(request):
         answers = {}
 
         # Получаем ответы и проверяем заполнение каждого вопроса
-        for question in QUESTIONS:
+        for question in questions:
             question_id = str(question["id"])
             answer = request.POST.get(f"question_{question_id}", "")
 
@@ -83,13 +117,14 @@ def test_view(request):
             answers[question_id] = answer
 
         # Проверяем ответы и рассчитываем результат
-        result_data = calculate_result(answers)
+        result_data = calculate_result(answers, questions)
 
         # Сохраняем попытку и ответы пользователя в базе данных.
         # Транзакция не даёт записать попытку без её ответов.
         try:
             with transaction.atomic():
                 attempt = TestResult.objects.create(
+                    course_code=course_code,
                     department=department,
                     score=result_data["correct_count"],
                     max_score=result_data["total_questions"],
@@ -107,13 +142,13 @@ def test_view(request):
                             answers[str(question["id"])] == question["correct"]
                         ),
                     )
-                    for question in QUESTIONS
+                    for question in questions
                 ])
 
                 Event.objects.create(
                     test_result=attempt,
                     message=(
-                        f"Попытка №{attempt.pk} завершена: "
+                        f"Курс «{course['title']}», попытка №{attempt.pk}: "
                         f"{attempt.score} из {attempt.max_score}, "
                         f"оценка «{attempt.grade}»"
                     ),
@@ -134,7 +169,7 @@ def test_view(request):
 
         return redirect("result", pk=attempt.pk)
 
-    return redirect("course")
+    return redirect(course_data["course_url"])
 
 
 def results(request):
@@ -175,7 +210,11 @@ def result(request, pk):
         pk=pk,
     )
 
-    questions = {question["id"]: question for question in QUESTIONS}
+    course_data = COURSES[attempt.course_code]
+    questions = {
+        question["id"]: question
+        for question in course_data["questions"]
+    }
 
     answers = [
         {
@@ -187,7 +226,7 @@ def result(request, pk):
     ]
 
     context = {
-        "course": COURSE,
+        "course": course_data["course"],
         "attempt": attempt,
         "answers": answers,
     }

@@ -11,8 +11,12 @@ ENV PYTHONUNBUFFERED=1 \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Копирование проекта
-COPY . .
+# Копирование только файлов приложения
+COPY manage.py .
+COPY config/ ./config/
+COPY core/ ./core/
+COPY templates/ ./templates/
+COPY static/ ./static/
 
 # Порт приложения
 EXPOSE 8080

@@ -2,7 +2,7 @@ from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
 from django.test import TestCase, TransactionTestCase
 
-from .data import QUESTIONS
+from .data import FINANCIAL_QUESTIONS, QUESTIONS
 from .models import TestResult
 
 
@@ -53,17 +53,18 @@ class TestResultDepartmentTests(TestCase):
         data["department"] = "Отдел информационной безопасности"
 
         response = self.client.post("/course/test/", data)
+        attempt = TestResult.objects.get()
 
-        self.assertRedirects(response, "/course/result/1/")
+        self.assertRedirects(response, f"/course/result/{attempt.pk}/")
         self.assertEqual(
-            TestResult.objects.get().department,
+            attempt.department,
             "Отдел информационной безопасности",
         )
 
 
 class TestResultDepartmentMigrationTests(TransactionTestCase):
     migrate_from = [("core", "0002_event")]
-    migrate_to = [("core", "0003_testresult_department")]
+    migrate_to = [("core", "0004_testresult_course_code")]
 
     def setUp(self):
         executor = MigrationExecutor(connection)
@@ -93,6 +94,10 @@ class TestResultDepartmentMigrationTests(TransactionTestCase):
         self.assertEqual(
             TestResult.objects.get(pk=self.result_id).department,
             "Не указано",
+        )
+        self.assertEqual(
+            TestResult.objects.get(pk=self.result_id).course_code,
+            "foundations",
         )
 
 
@@ -128,3 +133,54 @@ class ResultsStatusFilterTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.context["attempts"]), 1)
         self.assertFalse(response.context["attempts"][0].passed)
+
+
+class FinancialCourseTests(TestCase):
+    def test_financial_course_and_test_are_available(self):
+        course_response = self.client.get("/finance-course/")
+        test_response = self.client.get("/finance-course/test/")
+
+        self.assertEqual(course_response.status_code, 200)
+        self.assertContains(course_response, "Разделение обязанностей при платежах")
+        self.assertEqual(test_response.status_code, 200)
+        self.assertContains(test_response, "Как надёжнее организовать подготовку")
+        self.assertEqual(len(test_response.context["questions"]), 5)
+
+    def test_financial_submission_is_stored_and_reviewed_using_its_own_questions(self):
+        data = {
+            f"question_{question['id']}": question["correct"]
+            for question in FINANCIAL_QUESTIONS
+        }
+        data["department"] = "Финансовый отдел"
+
+        response = self.client.post("/finance-course/test/", data)
+        attempt = TestResult.objects.get()
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(attempt.course_code, TestResult.CourseCode.FINANCIAL)
+        self.assertEqual(attempt.answers.count(), len(FINANCIAL_QUESTIONS))
+        self.assertEqual(attempt.events.count(), 1)
+        self.assertIn("Финансовая кибербезопасность", attempt.events.get().message)
+
+        result_response = self.client.get(f"/course/result/{attempt.pk}/")
+
+        self.assertEqual(result_response.status_code, 200)
+        self.assertContains(
+            result_response,
+            FINANCIAL_QUESTIONS[0]["text"],
+        )
+        self.assertNotContains(result_response, QUESTIONS[0]["text"])
+
+    def test_financial_attempt_is_identified_in_results(self):
+        TestResult.objects.create(
+            course_code=TestResult.CourseCode.FINANCIAL,
+            score=3,
+            max_score=5,
+            percent=60,
+            grade="Удовлетворительно",
+            passed=True,
+        )
+
+        response = self.client.get("/results/")
+
+        self.assertContains(response, "Финансовая кибербезопасность компании")

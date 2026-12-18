@@ -5,8 +5,9 @@ CyberQuiz — корпоративная обучающая платформа �
 ## Функции
 
 - Изучение пяти тем курса с примерами.
+- Дополнительный курс по финансовым процессам компании: платежи, реквизиты поставщиков, сверка счетов и непрерывность расчётов.
 - Прохождение теста из пяти вопросов с указанием подразделения сотрудника.
-- Просмотр журнала попыток, карточки результата, разбора ответов и фильтрации по статусу прохождения.
+- Отдельное сохранение попыток двух курсов, с просмотром карточки результата, разбором ответов и фильтрацией журнала по статусу.
 - Просмотр и сохранение событий о завершённых тестированиях.
 
 ## Правила
@@ -14,6 +15,7 @@ CyberQuiz — корпоративная обучающая платформа �
 - Тест отправляется только после ответа на все пять вопросов.
 - Подразделение обязательно и ограничено 100 символами.
 - Для зачёта нужно минимум три правильных ответа.
+- Попытка связывается с выбранным курсом; разбор результата использует вопросы именно этого курса.
 - Каждая попытка сохраняется отдельно вместе с ответами и событием.
 - Новые пользователи, роли и внешняя регистрация в этой версии не предусмотрены.
 
@@ -23,19 +25,35 @@ CyberQuiz — корпоративная обучающая платформа �
 
 Ветка: `lab7`
 
-Pull Request: https://github.com/lena512/CyberQuiz/pull/10
+Pull Request: https://github.com/lena512/CyberQuiz/pull/11
 
-Образ: `lena512/mispisit-lab1:0.0.7`
+Образ: `lena512/mispisit-lab1:0.0.8-r1` (версия приложения 0.0.8)
 
 Адрес: http://localhost:8080
 
+Чтобы запустить приложение, не скачивая репозиторий с отчётами и скриншотами, скачайте только Compose-файл: он загрузит образ `0.0.8-r1` с обоими курсами и PostgreSQL. Порядок запуска остаётся прежним.
+
+Linux / macOS:
+
 ```bash
-git clone -b lab7 https://github.com/lena512/CyberQuiz
-cd CyberQuiz
+mkdir -p CyberQuiz && cd CyberQuiz
+curl -fL -o docker-compose.yml https://raw.githubusercontent.com/lena512/CyberQuiz/8fdfad59d521ee499024dc69b5023cca27d88a2f/docker-compose.yml
+docker compose pull
 docker compose up -d
 ```
 
-На главной странице должна отобразиться версия `0.0.7`.
+Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force CyberQuiz
+Set-Location CyberQuiz
+Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/lena512/CyberQuiz/8fdfad59d521ee499024dc69b5023cca27d88a2f/docker-compose.yml -OutFile docker-compose.yml
+docker compose pull
+docker compose up -d
+```
+
+На главной странице должна отобразиться версия приложения `0.0.8`.
+Материалы лабораторных работ, отчёты и скриншоты находятся в `Documentation/` и исключены из Docker build context.
 
 ## Стек и компоненты
 
@@ -57,11 +75,11 @@ docker compose up -d
 
 ## Документация
 
-- [Руководство пользователя](docs/user-guide.md)
-- [Эксплуатация и восстановление](docs/operations.md)
-- [Разработка](docs/development.md)
-- [Сценарий проверки](docs/testing.md)
+- [Руководство пользователя](Documentation/docs/user-guide.md)
+- [Эксплуатация и восстановление](Documentation/docs/operations.md)
+- [Разработка](Documentation/docs/development.md)
+- [Сценарий проверки](Documentation/docs/testing.md)
 - [Лицензия](LICENSE)
-- [Как предложить изменение](CONTRIBUTING.md)
-- [Правила для ИИ-агентов](AGENTS.md)
-- [История версий](CHANGELOG.md)
+- [Как предложить изменение](Documentation/CONTRIBUTING.md)
+- [Правила для ИИ-агентов](Documentation/AGENTS.md)
+- [История версий](Documentation/CHANGELOG.md)

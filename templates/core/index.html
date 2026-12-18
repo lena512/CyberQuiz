@@ -9,7 +9,7 @@
         <div class="row align-items-center g-5">
             <div class="col-lg-7">
                 <div class="d-flex flex-wrap gap-2 mb-3">
-                    <span class="badge cq-badge-soft">Версия 0.0.7</span>
+                    <span class="badge cq-badge-soft">Версия 0.0.8</span>
                     <span class="badge cq-badge-soft">Django · PostgreSQL</span>
                 </div>
 
@@ -145,6 +145,36 @@
                         </a>
                     </div>
                 </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cq-section pt-0">
+    <div class="container">
+        <div class="cq-section-heading">
+            <span class="cq-eyebrow">НОВАЯ УЧЕБНАЯ ПРОГРАММА</span>
+            <h2>{{ financial_course.title }}</h2>
+            <p>{{ financial_course.description }}</p>
+        </div>
+        <div class="card cq-feature-card">
+            <div class="card-body p-4 p-lg-5 d-flex flex-column flex-lg-row
+                        align-items-lg-center justify-content-between gap-4">
+                <div>
+                    <h3 class="h5">Финансовые процессы и корпоративные контроли</h3>
+                    <p class="text-secondary mb-0">
+                        Разделение полномочий, проверка реквизитов и счетов,
+                        защита от повторной оплаты и непрерывность расчётов.
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'finance_course' %}" class="btn btn-outline-light">
+                        Изучить курс
+                    </a>
+                    <a href="{% url 'finance_test' %}" class="btn btn-primary">
+                        Пройти тест →
+                    </a>
+                </div>
             </div>
         </div>
     </div>

@@ -5,7 +5,7 @@
 ```bash
 docker compose up -d
 docker compose logs -f app
-docker build -t lena512/mispisit-lab1:0.0.7 .
+docker build -t lena512/mispisit-lab1:0.0.8-r1 .
 ```
 
 Для локальных Django-команд можно использовать образ приложения:
@@ -17,7 +17,7 @@ docker compose run --rm app python manage.py makemigrations --check --dry-run
 
 ## Структура
 
-`core/` содержит модели, представления и миграции; `templates/core/` — страницы; `static/` — стили и библиотеки; `docs/` — документация.
+`core/` содержит модели, представления и миграции; `templates/core/` — страницы; `static/` — стили и библиотеки; `Documentation/` — документация, скриншоты и отчёты.
 
 ## Правила веток и изменения
 

@@ -24,7 +24,7 @@
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex flex-wrap justify-content-lg-end gap-2">
-                    <span class="badge cq-badge-soft">Версия 0.0.7</span>
+                    <span class="badge cq-badge-soft">Версия 0.0.8</span>
                     <span class="badge cq-badge-soft">Всего событий: {{ events|length }}</span>
                 </div>
             </div>
@@ -57,6 +57,7 @@
                                 <p class="text-secondary small mb-3">
                                     Событие: тестирование завершено.
                                     Запись: попытка №{{ event.test_result.id }},
+                                    курс «{{ event.test_result.get_course_code_display }}»,
                                     {{ event.test_result.score }} из {{ event.test_result.max_score }},
                                     оценка «{{ event.test_result.grade }}».
                                 </p>
@@ -87,9 +88,14 @@
                             тестирование. Каждое событие связано с записью
                             попытки в базе данных.
                         </p>
-                        <a href="{% url 'test' %}" class="btn btn-primary btn-lg px-4">
-                            Пройти тестирование →
-                        </a>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{% url 'test' %}" class="btn btn-outline-light btn-lg px-4">
+                                Основной тест
+                            </a>
+                            <a href="{% url 'finance_test' %}" class="btn btn-primary btn-lg px-4">
+                                Финансовый тест →
+                            </a>
+                        </div>
                     </div>
                     <div class="col-lg-5">
                         <div class="cq-empty-hint">

@@ -65,6 +65,7 @@
                         <tr>
                             <th scope="col">№</th>
                             <th scope="col">Дата и время</th>
+                            <th scope="col">Курс</th>
                             <th scope="col">Подразделение</th>
                             <th scope="col">Правильные ответы</th>
                             <th scope="col">Процент</th>
@@ -78,6 +79,7 @@
                             <tr>
                                 <td class="text-secondary">{{ attempt.id }}</td>
                                 <td>{{ attempt.completed_at|date:"d.m.Y H:i" }}</td>
+                                <td>{{ attempt.get_course_code_display }}</td>
                                 <td>{{ attempt.department }}</td>
                                 <td><strong>{{ attempt.score }}</strong> из {{ attempt.max_score }}</td>
                                 <td><strong>{{ attempt.percent }}%</strong></td>
@@ -106,9 +108,14 @@
             <span class="text-secondary small">
                 Данные читаются из PostgreSQL и сохраняются после перезапуска.
             </span>
-            <a href="{% url 'test' %}" class="btn btn-primary">
-                Пройти тест ещё раз →
-            </a>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'test' %}" class="btn btn-outline-light">
+                    Основной тест →
+                </a>
+                <a href="{% url 'finance_test' %}" class="btn btn-primary">
+                    Финансовый тест →
+                </a>
+            </div>
         </div>
     {% else %}
         <div class="card cq-empty-card">
@@ -121,9 +128,14 @@
                             В базе данных ещё нет ни одной попытки тестирования.
                             Пройдите тест, и запись появится в этом списке.
                         </p>
-                        <a href="{% url 'test' %}" class="btn btn-primary btn-lg px-4">
-                            Начать тестирование →
-                        </a>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{% url 'test' %}" class="btn btn-outline-light btn-lg px-4">
+                                Основной тест
+                            </a>
+                            <a href="{% url 'finance_test' %}" class="btn btn-primary btn-lg px-4">
+                                Финансовый тест →
+                            </a>
+                        </div>
                     </div>
                     <div class="col-lg-5">
                         <div class="cq-empty-hint">
