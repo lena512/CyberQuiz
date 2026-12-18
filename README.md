@@ -51,7 +51,7 @@ docker compose up -d
 ```
 
 На главной странице должна отобразиться версия приложения `0.0.7`.
-Материалы лабораторных работ, отчёты и скриншоты находятся в `NoCyberQuiz/` и исключены из Docker build context.
+Материалы лабораторных работ, отчёты и скриншоты находятся в `Documentation/` и исключены из Docker build context.
 
 ## Стек и компоненты
 
@@ -73,11 +73,11 @@ docker compose up -d
 
 ## Документация
 
-- [Руководство пользователя](NoCyberQuiz/docs/user-guide.md)
-- [Эксплуатация и восстановление](NoCyberQuiz/docs/operations.md)
-- [Разработка](NoCyberQuiz/docs/development.md)
-- [Сценарий проверки](NoCyberQuiz/docs/testing.md)
+- [Руководство пользователя](Documentation/docs/user-guide.md)
+- [Эксплуатация и восстановление](Documentation/docs/operations.md)
+- [Разработка](Documentation/docs/development.md)
+- [Сценарий проверки](Documentation/docs/testing.md)
 - [Лицензия](LICENSE)
-- [Как предложить изменение](NoCyberQuiz/CONTRIBUTING.md)
-- [Правила для ИИ-агентов](NoCyberQuiz/AGENTS.md)
-- [История версий](NoCyberQuiz/CHANGELOG.md)
+- [Как предложить изменение](Documentation/CONTRIBUTING.md)
+- [Правила для ИИ-агентов](Documentation/AGENTS.md)
+- [История версий](Documentation/CHANGELOG.md)

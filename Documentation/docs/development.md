@@ -17,7 +17,7 @@ docker compose run --rm app python manage.py makemigrations --check --dry-run
 
 ## Структура
 
-`core/` содержит модели, представления и миграции; `templates/core/` — страницы; `static/` — стили и библиотеки; `NoCyberQuiz/` — документация, скриншоты и отчёты.
+`core/` содержит модели, представления и миграции; `templates/core/` — страницы; `static/` — стили и библиотеки; `Documentation/` — документация, скриншоты и отчёты.
 
 ## Правила веток и изменения
 

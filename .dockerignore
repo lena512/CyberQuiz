@@ -7,5 +7,5 @@ __pycache__/
 .vscode/
 *.sqlite3
 .env
-NoCyberQuiz/
+Documentation/
 backup/

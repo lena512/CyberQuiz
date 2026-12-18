@@ -14,9 +14,9 @@ docker compose up -d
 docker buildx build --platform linux/amd64 -t lena512/mispisit-lab1:0.0.7-r1 --push .
 ```
 
-Проверка: следуйте `NoCyberQuiz/docs/testing.md`; локально запускайте `python manage.py test`.
+Проверка: следуйте `Documentation/docs/testing.md`; локально запускайте `python manage.py test`.
 
-Структура: `core/` — модели и представления, `templates/` и `static/` — интерфейс, `core/migrations/` — миграции, `NoCyberQuiz/` — отчёты, скриншоты и документация проекта.
+Структура: `core/` — модели и представления, `templates/` и `static/` — интерфейс, `core/migrations/` — миграции, `Documentation/` — отчёты, скриншоты и документация проекта.
 
 Правила:
 
@@ -24,5 +24,5 @@ docker buildx build --platform linux/amd64 -t lena512/mispisit-lab1:0.0.7-r1 --p
 - опубликованные теги образов не перезаписывают;
 - папку `backup` и пароли в репозиторий не добавляют;
 - на главной и в интерфейсе версия совпадает с тегом образа;
-- после изменения кода проходят сценарий `NoCyberQuiz/docs/testing.md`;
+- после изменения кода проходят сценарий `Documentation/docs/testing.md`;
 - документацию и скриншоты обновляют в той же ветке и Pull Request.

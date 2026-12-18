@@ -15,7 +15,7 @@ docker compose logs -f app
 1. Сохранить резервную копию.
 2. Изменить тег образа в `docker-compose.yml`.
 3. Выполнить `docker compose up -d`.
-4. Проверить страницу и сценарий `NoCyberQuiz/docs/testing.md`.
+4. Проверить страницу и сценарий `Documentation/docs/testing.md`.
 5. При сбое вернуть предыдущий тег и восстановить базу.
 
 ## Копирование и восстановление
