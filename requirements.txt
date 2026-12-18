@@ -1,2 +1,3 @@
+# Django includes the database migration framework used by CyberQuiz.
 Django==6.1.3
 psycopg[binary]==3.3.9
