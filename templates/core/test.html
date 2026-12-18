@@ -34,6 +34,23 @@
 
         <div class="row g-4">
             <div class="col-lg-8">
+                <div class="card cq-question-card mb-4">
+                    <div class="card-body p-4">
+                        <label class="form-label fw-semibold" for="department">
+                            Подразделение сотрудника
+                        </label>
+                        <input
+                            id="department"
+                            name="department"
+                            type="text"
+                            maxlength="100"
+                            class="form-control"
+                            placeholder="Например: Отдел информационной безопасности"
+                            required
+                        >
+                    </div>
+                </div>
+
                 {% for question in questions %}
                     <fieldset class="card cq-question-card mb-4">
                         <div class="card-body p-4">

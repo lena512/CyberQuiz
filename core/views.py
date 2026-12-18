@@ -42,6 +42,20 @@ def test_view(request):
         return render(request, "core/test.html", context)
 
     if request.method == "POST":
+        department = request.POST.get("department", "").strip()
+        if not department or len(department) > 100:
+            return render(
+                request,
+                "core/access_denied.html",
+                {
+                    "message": (
+                        "Укажите подразделение сотрудника "
+                        "(не более 100 символов)."
+                    )
+                },
+                status=400,
+            )
+
         answers = {}
 
         # Получаем ответы и проверяем заполнение каждого вопроса
@@ -76,6 +90,7 @@ def test_view(request):
         try:
             with transaction.atomic():
                 attempt = TestResult.objects.create(
+                    department=department,
                     score=result_data["correct_count"],
                     max_score=result_data["total_questions"],
                     percent=result_data["percentage"],

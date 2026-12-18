@@ -5,6 +5,12 @@ from django.utils import timezone
 class TestResult(models.Model):
     """Результат прохождения итогового тестирования."""
 
+    department = models.CharField(
+        max_length=100,
+        default="Не указано",
+        verbose_name="Подразделение сотрудника"
+    )
+
     completed_at = models.DateTimeField(
         default=timezone.now,
         verbose_name="Дата и время прохождения"
