@@ -45,20 +45,15 @@ Pull Request: https://github.com/lena512/CyberQuiz/pull/6
 
 Страница образов: https://hub.docker.com/r/lena512/mispisit-lab1
 
-Следующие команды сначала запускают версию `0.0.5` на отдельной ветке, чтобы создать исходную запись, затем обновляют её до `0.0.6`. Перед переключением на `lab6` создайте тестовую запись через браузер.
+Для обычного запуска сразу используйте ветку `lab6` и образ версии `0.0.6`.
 
 ```bash
-git clone -b lab5 https://github.com/lena512/CyberQuiz
+git clone -b lab6 https://github.com/lena512/CyberQuiz
 cd CyberQuiz
 docker compose up -d
 ```
 
-Откройте http://localhost:8080, создайте запись и затем выполните:
-
-```bash
-git checkout lab6
-docker compose up -d
-```
+Откройте http://localhost:8080. На главной странице отображается версия `0.0.6`.
 
 В `0.0.6` миграции применяются автоматически; прежние записи остаются в томе `dbdata`. Главная страница доступна по адресу http://localhost:8080.
 
