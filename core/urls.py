@@ -6,8 +6,20 @@ urlpatterns = [
     path("", views.index, name="index"),
 
     path("course/", views.course, name="course"),
+    path(
+        "finance-course/",
+        views.course,
+        {"course_code": "financial"},
+        name="finance_course",
+    ),
 
     path("course/test/", views.test_view, name="test"),
+    path(
+        "finance-course/test/",
+        views.test_view,
+        {"course_code": "financial"},
+        name="finance_test",
+    ),
 
     path("course/result/", views.results, name="result_legacy"),
 

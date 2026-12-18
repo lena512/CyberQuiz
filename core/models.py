@@ -5,6 +5,17 @@ from django.utils import timezone
 class TestResult(models.Model):
     """Результат прохождения итогового тестирования."""
 
+    class CourseCode(models.TextChoices):
+        FOUNDATIONS = "foundations", "Основы информационной безопасности"
+        FINANCIAL = "financial", "Финансовая кибербезопасность компании"
+
+    course_code = models.CharField(
+        max_length=20,
+        choices=CourseCode.choices,
+        default=CourseCode.FOUNDATIONS,
+        verbose_name="Курс"
+    )
+
     department = models.CharField(
         max_length=100,
         default="Не указано",

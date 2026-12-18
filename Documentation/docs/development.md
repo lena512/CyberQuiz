@@ -5,7 +5,7 @@
 ```bash
 docker compose up -d
 docker compose logs -f app
-docker build -t lena512/mispisit-lab1:0.0.7-r1 .
+docker build -t lena512/mispisit-lab1:0.0.8 .
 ```
 
 Для локальных Django-команд можно использовать образ приложения:

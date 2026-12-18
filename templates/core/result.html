@@ -80,6 +80,12 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="cq-stat">
+                                <span>Курс</span>
+                                <strong>{{ attempt.get_course_code_display }}</strong>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="cq-stat">
                                 <span>Подразделение сотрудника</span>
                                 <strong>{{ attempt.department }}</strong>
                             </div>
@@ -90,9 +96,15 @@
                         <a href="{% url 'results' %}" class="btn btn-outline-light">
                             Все результаты
                         </a>
-                        <a href="{% url 'test' %}" class="btn btn-primary">
-                            Пройти тест повторно →
-                        </a>
+                        {% if attempt.course_code == "financial" %}
+                            <a href="{% url 'finance_test' %}" class="btn btn-primary">
+                                Пройти этот тест повторно →
+                            </a>
+                        {% else %}
+                            <a href="{% url 'test' %}" class="btn btn-primary">
+                                Пройти этот тест повторно →
+                            </a>
+                        {% endif %}
                     </div>
                 </div>
             </div>

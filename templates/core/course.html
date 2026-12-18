@@ -20,7 +20,9 @@
                 <p class="cq-page-lead">{{ course.description }}</p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <span class="badge cq-badge-soft">{{ topics|length }} тем · 5 вопросов</span>
+                <span class="badge cq-badge-soft">
+                    {{ topics|length }} тем · {{ question_count }} вопросов
+                </span>
             </div>
         </div>
     </header>
@@ -70,11 +72,11 @@
                     <span class="cq-eyebrow">МАТЕРИАЛ ИЗУЧЕН</span>
                     <h2 class="h3 mb-2">Проверьте свои знания</h2>
                     <p class="text-secondary mb-0">
-                        Пять вопросов по всем темам курса. Результат попадёт в журнал.
+                        {{ question_count }} вопросов по всем темам курса. Результат попадёт в журнал.
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    <a href="{% url 'test' %}" class="btn btn-primary btn-lg px-4">
+                    <a href="{% url test_url %}" class="btn btn-primary btn-lg px-4">
                         Перейти к тесту →
                     </a>
                 </div>
