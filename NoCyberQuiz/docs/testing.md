@@ -20,7 +20,7 @@
 Встроенные тесты Django запускаются командой:
 
 ```bash
-docker run --rm lena512/mispisit-lab1:0.0.7 python manage.py test
+docker run --rm lena512/mispisit-lab1:0.0.7-r1 python manage.py test
 ```
 
 Они проверяют поле подразделения, обязательную проверку формы, сохранение записей и фильтрацию журнала.

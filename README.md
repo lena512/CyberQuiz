@@ -25,7 +25,7 @@ CyberQuiz — корпоративная обучающая платформа �
 
 Pull Request: https://github.com/lena512/CyberQuiz/pull/10
 
-Образ: `lena512/mispisit-lab1:0.0.7`
+Образ: `lena512/mispisit-lab1:0.0.7-r1` (версия приложения 0.0.7)
 
 Адрес: http://localhost:8080
 
@@ -35,7 +35,8 @@ cd CyberQuiz
 docker compose up -d
 ```
 
-На главной странице должна отобразиться версия `0.0.7`.
+На главной странице должна отобразиться версия приложения `0.0.7`.
+Материалы лабораторных работ, отчёты и скриншоты находятся в `NoCyberQuiz/` и исключены из Docker build context.
 
 ## Стек и компоненты
 
@@ -57,11 +58,11 @@ docker compose up -d
 
 ## Документация
 
-- [Руководство пользователя](docs/user-guide.md)
-- [Эксплуатация и восстановление](docs/operations.md)
-- [Разработка](docs/development.md)
-- [Сценарий проверки](docs/testing.md)
+- [Руководство пользователя](NoCyberQuiz/docs/user-guide.md)
+- [Эксплуатация и восстановление](NoCyberQuiz/docs/operations.md)
+- [Разработка](NoCyberQuiz/docs/development.md)
+- [Сценарий проверки](NoCyberQuiz/docs/testing.md)
 - [Лицензия](LICENSE)
-- [Как предложить изменение](CONTRIBUTING.md)
-- [Правила для ИИ-агентов](AGENTS.md)
-- [История версий](CHANGELOG.md)
+- [Как предложить изменение](NoCyberQuiz/CONTRIBUTING.md)
+- [Правила для ИИ-агентов](NoCyberQuiz/AGENTS.md)
+- [История версий](NoCyberQuiz/CHANGELOG.md)
