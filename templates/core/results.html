@@ -29,6 +29,35 @@
     </header>
 
     {% if attempts %}
+        <div class="card cq-table-card mb-4">
+            <div class="card-body p-3">
+                <form method="get" class="d-flex flex-wrap align-items-end gap-3">
+                    <div>
+                        <label class="form-label mb-1" for="status-filter">
+                            Статус прохождения
+                        </label>
+                        <select id="status-filter" name="status" class="form-select">
+                            <option value="" {% if status_filter == "" %}selected{% endif %}>
+                                Все попытки
+                            </option>
+                            <option value="passed" {% if status_filter == "passed" %}selected{% endif %}>
+                                Пройдено
+                            </option>
+                            <option value="failed" {% if status_filter == "failed" %}selected{% endif %}>
+                                Не пройдено
+                            </option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Применить</button>
+                    {% if status_filter %}
+                        <a href="{% url 'results' %}" class="btn btn-outline-light">
+                            Сбросить
+                        </a>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+
         <div class="card cq-table-card">
             <div class="table-responsive">
                 <table class="table table-hover align-middle cq-table mb-0">

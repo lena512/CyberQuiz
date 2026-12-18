@@ -94,3 +94,37 @@ class TestResultDepartmentMigrationTests(TransactionTestCase):
             TestResult.objects.get(pk=self.result_id).department,
             "Не указано",
         )
+
+
+class ResultsStatusFilterTests(TestCase):
+    def setUp(self):
+        TestResult.objects.create(
+            department="Отдел ИБ",
+            score=5,
+            max_score=5,
+            percent=100,
+            grade="Отлично",
+            passed=True,
+        )
+        TestResult.objects.create(
+            department="Отдел кадров",
+            score=2,
+            max_score=5,
+            percent=40,
+            grade="Неудовлетворительно",
+            passed=False,
+        )
+
+    def test_passed_filter_returns_only_passed_attempts(self):
+        response = self.client.get("/results/?status=passed")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context["attempts"]), 1)
+        self.assertTrue(response.context["attempts"][0].passed)
+
+    def test_failed_filter_returns_only_failed_attempts(self):
+        response = self.client.get("/results/?status=failed")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context["attempts"]), 1)
+        self.assertFalse(response.context["attempts"][0].passed)
