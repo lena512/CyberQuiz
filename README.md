@@ -23,7 +23,7 @@ CyberQuiz — корпоративная обучающая платформа �
 
 Ветка: `lab7`
 
-Pull Request: https://github.com/lena512/CyberQuiz/pull/7
+Pull Request: https://github.com/lena512/CyberQuiz/pull/10
 
 Образ: `lena512/mispisit-lab1:0.0.7`
 

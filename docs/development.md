@@ -26,3 +26,9 @@ docker compose run --rm app python manage.py makemigrations --check --dry-run
 - Docker-теги не перезаписываются.
 - Изменения проходят Pull Request с проверками и обновлением документации.
 - Ошибки фиксируются через Issue и описываются шагами воспроизведения.
+
+## Задачи развития
+
+- https://github.com/lena512/CyberQuiz/issues/7
+- https://github.com/lena512/CyberQuiz/issues/8
+- https://github.com/lena512/CyberQuiz/issues/9
