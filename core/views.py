@@ -140,10 +140,17 @@ def test_view(request):
 def results(request):
     """Список всех попыток тестирования, сохранённых в базе данных."""
     attempts = TestResult.objects.all()
+    status_filter = request.GET.get("status", "")
+
+    if status_filter == "passed":
+        attempts = attempts.filter(passed=True)
+    elif status_filter == "failed":
+        attempts = attempts.filter(passed=False)
 
     context = {
         "course": COURSE,
         "attempts": attempts,
+        "status_filter": status_filter,
     }
 
     return render(request, "core/results.html", context)
