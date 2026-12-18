@@ -29,9 +29,24 @@ Pull Request: https://github.com/lena512/CyberQuiz/pull/11
 
 Адрес: http://localhost:8080
 
+Чтобы запустить приложение, не скачивая репозиторий с отчётами и скриншотами, скачайте только Compose-файл: он сам загрузит готовый образ `0.0.7-r1` и PostgreSQL.
+
+Linux / macOS:
+
 ```bash
-git clone -b lab7 https://github.com/lena512/CyberQuiz
-cd CyberQuiz
+mkdir -p CyberQuiz && cd CyberQuiz
+curl -fL -o docker-compose.yml https://raw.githubusercontent.com/lena512/CyberQuiz/lab7/docker-compose.yml
+docker compose pull
+docker compose up -d
+```
+
+Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force CyberQuiz
+Set-Location CyberQuiz
+Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/lena512/CyberQuiz/lab7/docker-compose.yml -OutFile docker-compose.yml
+docker compose pull
 docker compose up -d
 ```
 
