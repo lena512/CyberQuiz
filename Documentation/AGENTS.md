@@ -11,7 +11,7 @@ docker compose down -v
 docker compose up -d db
 docker compose run --rm restore
 docker compose up -d
-docker buildx build --platform linux/amd64 -t lena512/mispisit-lab1:0.0.8 --push .
+docker buildx build --platform linux/amd64 -t lena512/mispisit-lab1:0.0.8-r1 --push .
 ```
 
 Проверка: следуйте `Documentation/docs/testing.md`; локально запускайте `python manage.py test`.

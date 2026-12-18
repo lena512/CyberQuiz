@@ -53,10 +53,11 @@ class TestResultDepartmentTests(TestCase):
         data["department"] = "Отдел информационной безопасности"
 
         response = self.client.post("/course/test/", data)
+        attempt = TestResult.objects.get()
 
-        self.assertRedirects(response, "/course/result/1/")
+        self.assertRedirects(response, f"/course/result/{attempt.pk}/")
         self.assertEqual(
-            TestResult.objects.get().department,
+            attempt.department,
             "Отдел информационной безопасности",
         )
 
