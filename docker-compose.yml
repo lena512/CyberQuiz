@@ -1,52 +1,91 @@
-name: mispisit-minibaeva
+x-app-environment: &app-environment
+  DJANGO_DEBUG: "false"
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Generate a local .env file before starting}
+  ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+  DB_NAME: ${DB_NAME:?Generate a local .env file before starting}
+  DB_USER: ${DB_USER:?Generate a local .env file before starting}
+  DB_PASSWORD: ${DB_PASSWORD:?Generate a local .env file before starting}
+  DB_HOST: db
+  DB_PORT: "5432"
 
 services:
   app:
-    image: lena512/mispisit-lab1:0.0.8-r1
+    image: lena512/mispisit-lab1:0.0.9
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
+    environment: *app-environment
+    depends_on:
+      db:
+        condition: service_healthy
+
+  test:
+    image: lena512/mispisit-lab1:0.0.9
+    profiles: ["tools"]
     environment:
-      DATABASE_URL: postgres://app:app@db:5432/app
+      <<: *app-environment
+      DB_USER: ${DB_ADMIN_USER:?Generate a local .env file before starting}
+      DB_PASSWORD: ${DB_ADMIN_PASSWORD:?Generate a local .env file before starting}
+    command: ["python", "manage.py", "test"]
     depends_on:
       db:
         condition: service_healthy
 
   db:
-    image: postgres:16
+    image: postgres:19
     environment:
-      POSTGRES_USER: app
-      POSTGRES_PASSWORD: app
-      POSTGRES_DB: app
+      POSTGRES_USER: ${DB_ADMIN_USER:?Generate a local .env file before starting}
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?Generate a local .env file before starting}
+      POSTGRES_DB: ${DB_NAME:?Generate a local .env file before starting}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      APP_DB_USER: ${DB_USER:?Generate a local .env file before starting}
+      APP_DB_PASSWORD: ${DB_PASSWORD:?Generate a local .env file before starting}
     volumes:
-      - dbdata:/var/lib/postgresql/data
+      - pg19data:/var/lib/postgresql
+    configs:
+      - source: create_app_role
+        target: /docker-entrypoint-initdb.d/10-create-app-role.sh
+        mode: 0555
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 5s
       timeout: 5s
       retries: 10
 
   backup:
-    image: postgres:16
+    image: postgres:19
     profiles: ["tools"]
     environment:
-      PGPASSWORD: app
+      PGPASSWORD: ${DB_ADMIN_PASSWORD:?Generate a local .env file before starting}
     volumes:
       - ./backup:/backup
-    command: pg_dump -h db -U app -d app --clean --if-exists -f /backup/app.sql
+    command: pg_dump -h db -U ${DB_ADMIN_USER:?Generate a local .env file before starting} -d ${DB_NAME:?Generate a local .env file before starting} --clean --if-exists --no-owner --no-acl -f /backup/app.sql
     depends_on:
       db:
         condition: service_healthy
   restore:
-    image: postgres:16
+    image: postgres:19
     profiles: ["tools"]
     environment:
-      PGPASSWORD: app
+      PGPASSWORD: ${DB_PASSWORD:?Generate a local .env file before starting}
     volumes:
       - ./backup:/backup
-    command: psql -h db -U app -d app -f /backup/app.sql
+    command: psql --set ON_ERROR_STOP=on -h db -U ${DB_USER:?Generate a local .env file before starting} -d ${DB_NAME:?Generate a local .env file before starting} -f /backup/app.sql
     depends_on:
       db:
         condition: service_healthy
 
+configs:
+  create_app_role:
+    content: |
+      #!/bin/sh
+      set -eu
+      psql --set ON_ERROR_STOP=on --username "$${POSTGRES_USER}" --dbname "$${POSTGRES_DB}" \
+        --set=app_db_user="$${APP_DB_USER}" \
+        --set=app_db_password="$${APP_DB_PASSWORD}" <<'SQL'
+      SELECT format('CREATE ROLE %I LOGIN PASSWORD %L', :'app_db_user', :'app_db_password') \gexec
+      SELECT format('ALTER DATABASE %I OWNER TO %I', current_database(), :'app_db_user') \gexec
+      SELECT format('ALTER SCHEMA public OWNER TO %I', :'app_db_user') \gexec
+      SQL
+
 volumes:
-  dbdata:
+  pg19data:

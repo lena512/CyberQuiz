@@ -8,4 +8,8 @@ __pycache__/
 *.sqlite3
 .env
 Documentation/
+docs/
+reports/
+screenshots/
 backup/
+*.sql
