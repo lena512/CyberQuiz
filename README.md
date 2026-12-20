@@ -29,61 +29,29 @@ CyberQuiz — корпоративная обучающая платформа �
 
 Адрес: http://localhost:8080
 
-Для запуска скачайте Compose-файл, сгенерируйте локальные секреты и выполните `docker compose pull` и `docker compose up -d`. Образ содержит оба курса и PostgreSQL 19. Файл `.env` остаётся только на вашем компьютере и не добавляется в Git.
+Нужны Docker и Docker Compose. Compose-файл уже содержит постоянные локальные учётные данные: создавать `.env` или генерировать пароли не нужно. Эти публичные значения предназначены только для локального учебного запуска: приложение доступно на `127.0.0.1`, а порт базы данных не открыт на хост.
 
-Linux / macOS (создать отдельные случайные учётные данные для БД и Django):
+### Linux / macOS
 
 ```bash
-mkdir -p CyberQuiz && cd CyberQuiz
+mkdir -p CyberQuiz
+cd CyberQuiz
 curl -fL -o docker-compose.yml https://raw.githubusercontent.com/lena512/CyberQuiz/main/docker-compose.yml
-umask 077
-DB_ADMIN_USER="quiz_admin_$(openssl rand -hex 12)"
-DB_USER="quiz_$(openssl rand -hex 12)"
-test ! -e .env || { echo ".env already exists; refusing to overwrite it" >&2; exit 1; }
-{
-  printf 'DB_NAME=cyberquiz\nDB_ADMIN_USER=%s\nDB_ADMIN_PASSWORD=%s\n' \
-    "$DB_ADMIN_USER" "$(openssl rand -base64 48 | tr -d '\n')"
-  printf 'DB_USER=%s\nDB_PASSWORD=%s\nDJANGO_SECRET_KEY=%s\n' \
-    "$DB_USER" "$(openssl rand -base64 48 | tr -d '\n')" \
-    "$(openssl rand -base64 64 | tr -d '\n')"
-} > .env
 docker compose pull
 docker compose up -d
 ```
 
-Windows PowerShell (создать отдельные случайные учётные данные для БД и Django):
+### Windows PowerShell
 
 ```powershell
 New-Item -ItemType Directory -Force CyberQuiz
 Set-Location CyberQuiz
 Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/lena512/CyberQuiz/main/docker-compose.yml -OutFile docker-compose.yml
-if (Test-Path .env) { throw "Файл .env уже существует; не перезаписывайте его автоматически." }
-$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
-function New-RandomHex {
-    param([int]$Length)
-    $bytes = New-Object byte[] $Length
-    $rng.GetBytes($bytes)
-    [BitConverter]::ToString($bytes).Replace("-", "").ToLowerInvariant()
-}
-function New-RandomSecret {
-    param([int]$Length)
-    $bytes = New-Object byte[] $Length
-    $rng.GetBytes($bytes)
-    [Convert]::ToBase64String($bytes).TrimEnd("=")
-}
-$content = @"
-DB_NAME=cyberquiz
-DB_ADMIN_USER=quiz_admin_$(New-RandomHex 12)
-DB_ADMIN_PASSWORD=$(New-RandomSecret 48)
-DB_USER=quiz_$(New-RandomHex 12)
-DB_PASSWORD=$(New-RandomSecret 48)
-DJANGO_SECRET_KEY=$(New-RandomSecret 64)
-"@
-[IO.File]::WriteAllText((Join-Path (Get-Location) ".env"), $content, [Text.UTF8Encoding]::new($false))
-$rng.Dispose()
 docker compose pull
 docker compose up -d
 ```
+
+После запуска откройте http://localhost:8080. Остановка без удаления данных: `docker compose down`. Если у вас уже есть `.env`, он сохранится и продолжит переопределять значения Compose.
 
 На главной странице должна отобразиться версия приложения `0.0.9`.
 Материалы лабораторных работ, отчёты и скриншоты находятся в `docs/`, `reports/` и `screenshots/`, и исключены из Docker build context.

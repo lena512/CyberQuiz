@@ -1,10 +1,10 @@
 x-app-environment: &app-environment
   DJANGO_DEBUG: "false"
-  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Generate a local .env file before starting}
+  DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:-CyberQuiz_Django_LocalOnly_PG19_2026!DoNotExpose}"
   ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
-  DB_NAME: ${DB_NAME:?Generate a local .env file before starting}
-  DB_USER: ${DB_USER:?Generate a local .env file before starting}
-  DB_PASSWORD: ${DB_PASSWORD:?Generate a local .env file before starting}
+  DB_NAME: ${DB_NAME:-cyberquiz}
+  DB_USER: ${DB_USER:-cyberquiz_app}
+  DB_PASSWORD: "${DB_PASSWORD:-CyberQuiz_App_PG19_LocalOnly_2026!}"
   DB_HOST: db
   DB_PORT: "5432"
 
@@ -23,8 +23,8 @@ services:
     profiles: ["tools"]
     environment:
       <<: *app-environment
-      DB_USER: ${DB_ADMIN_USER:?Generate a local .env file before starting}
-      DB_PASSWORD: ${DB_ADMIN_PASSWORD:?Generate a local .env file before starting}
+      DB_USER: ${DB_ADMIN_USER:-cyberquiz_admin}
+      DB_PASSWORD: "${DB_ADMIN_PASSWORD:-CyberQuiz_Admin_PG19_LocalOnly_2026!}"
     command: ["python", "manage.py", "test"]
     depends_on:
       db:
@@ -33,12 +33,12 @@ services:
   db:
     image: postgres:19
     environment:
-      POSTGRES_USER: ${DB_ADMIN_USER:?Generate a local .env file before starting}
-      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?Generate a local .env file before starting}
-      POSTGRES_DB: ${DB_NAME:?Generate a local .env file before starting}
+      POSTGRES_USER: ${DB_ADMIN_USER:-cyberquiz_admin}
+      POSTGRES_PASSWORD: "${DB_ADMIN_PASSWORD:-CyberQuiz_Admin_PG19_LocalOnly_2026!}"
+      POSTGRES_DB: ${DB_NAME:-cyberquiz}
       POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
-      APP_DB_USER: ${DB_USER:?Generate a local .env file before starting}
-      APP_DB_PASSWORD: ${DB_PASSWORD:?Generate a local .env file before starting}
+      APP_DB_USER: ${DB_USER:-cyberquiz_app}
+      APP_DB_PASSWORD: "${DB_PASSWORD:-CyberQuiz_App_PG19_LocalOnly_2026!}"
     volumes:
       - pg19data:/var/lib/postgresql
     configs:
@@ -55,10 +55,10 @@ services:
     image: postgres:19
     profiles: ["tools"]
     environment:
-      PGPASSWORD: ${DB_ADMIN_PASSWORD:?Generate a local .env file before starting}
+      PGPASSWORD: "${DB_ADMIN_PASSWORD:-CyberQuiz_Admin_PG19_LocalOnly_2026!}"
     volumes:
       - ./backup:/backup
-    command: pg_dump -h db -U ${DB_ADMIN_USER:?Generate a local .env file before starting} -d ${DB_NAME:?Generate a local .env file before starting} --clean --if-exists --no-owner --no-acl -f /backup/app.sql
+    command: pg_dump -h db -U ${DB_ADMIN_USER:-cyberquiz_admin} -d ${DB_NAME:-cyberquiz} --clean --if-exists --no-owner --no-acl -f /backup/app.sql
     depends_on:
       db:
         condition: service_healthy
@@ -66,10 +66,10 @@ services:
     image: postgres:19
     profiles: ["tools"]
     environment:
-      PGPASSWORD: ${DB_PASSWORD:?Generate a local .env file before starting}
+      PGPASSWORD: "${DB_PASSWORD:-CyberQuiz_App_PG19_LocalOnly_2026!}"
     volumes:
       - ./backup:/backup
-    command: psql --set ON_ERROR_STOP=on -h db -U ${DB_USER:?Generate a local .env file before starting} -d ${DB_NAME:?Generate a local .env file before starting} -f /backup/app.sql
+    command: psql --set ON_ERROR_STOP=on -h db -U ${DB_USER:-cyberquiz_app} -d ${DB_NAME:-cyberquiz} -f /backup/app.sql
     depends_on:
       db:
         condition: service_healthy
